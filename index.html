@@ -1,0 +1,260 @@
+<div class="hs-result-wrapper">
+    <style>
+        .hs-result-wrapper {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .hs-main-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 550px;
+            box-sizing: border-box;
+            border-top: 6px solid #1b4d3e;
+            text-align: right;
+            direction: rtl;
+        }
+
+        .hs-header-title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .hs-header-title h2 {
+            color: #1b4d3e;
+            margin: 0 0 8px 0;
+            font-size: 22px;
+        }
+
+        .hs-header-title p {
+            color: #666;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .hs-form-group {
+            margin-bottom: 20px;
+        }
+
+        .hs-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .hs-form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd1d1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .hs-form-group input:focus {
+            border-color: #1b4d3e;
+        }
+
+        .hs-btn {
+            background-color: #1b4d3e;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .hs-btn:hover {
+            background-color: #14382d;
+        }
+
+        #hsResultContainer {
+            margin-top: 25px;
+            display: none;
+        }
+
+        .hs-alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #f5c6cb;
+            font-size: 14px;
+        }
+
+        .hs-result-box {
+            background: #fdfefe;
+            border: 1px solid #e1e8e8;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .hs-student-info {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .hs-student-info p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .hs-grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+        }
+
+        .hs-grades-table th, .hs-grades-table td {
+            border: 1px solid #dee2e6;
+            padding: 8px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .hs-grades-table th {
+            background-color: #f1f4f4;
+            color: #1b4d3e;
+        }
+
+        .hs-total-section {
+            background: #e8f4f0;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #1b4d3e;
+            font-size: 15px;
+        }
+    </style>
+
+    <div class="hs-main-card">
+        <div class="hs-header-title">
+            <h2>نتيجة الثانوية العامة 2026</h2>
+            <p>جمهورية مصر العربية - وزارة التربية والتعليم</p>
+        </div>
+
+        <div class="hs-form-group">
+            <label for="hsSeatNumber">أدخل رقم الجلوس:</label>
+            <input type="text" id="hsSeatNumber" placeholder="مثال: 301020">
+        </div>
+        
+        <button class="hs-btn" onclick="getBloggerHighSchoolResult()">استعلام عن النتيجة</button>
+
+        <div id="hsResultContainer"></div>
+    </div>
+
+    <script>
+        // قاعدة بيانات تجريبية - يمكنك تعديلها أو إضافة أرقام جديدة هنا
+        const bloggerHighSchoolDB = {
+            "301020": {
+                name: "يوسف إبراهيم محمد",
+                stream: "علمي علوم",
+                totalScore: 375,
+                maxScore: 410,
+                status: "ناجح",
+                subjects: [
+                    { name: "لغة عربية", score: 75, max: 80 },
+                    { name: "لغة أجنبية أولى", score: 55, max: 60 },
+                    { name: "لغة أجنبية ثانية", score: 38, max: 40 },
+                    { name: "فيزياء", score: 56, max: 60 },
+                    { name: "كيمياء", score: 54, max: 60 },
+                    { name: "أحياء", score: 57, max: 60 },
+                    { name: "جيولوجيا وعلوم بيئة", score: 40, max: 60 }
+                ]
+            },
+            "506070": {
+                name: "سارة أحمد محمود",
+                stream: "أدبي",
+                totalScore: 340,
+                maxScore: 410,
+                status: "ناجح",
+                subjects: [
+                    { name: "لغة عربية", score: 70, max: 80 },
+                    { name: "لغة أجنبية أولى", score: 50, max: 60 },
+                    { name: "لغة أجنبية ثانية", score: 35, max: 40 },
+                    { name: "تاريخ", score: 52, max: 60 },
+                    { name: "جغرافيا", score: 50, max: 60 },
+                    { name: "علم نفس واجتماع", score: 45, max: 60 },
+                    { name: "فلسفة ومنطق", score: 38, max: 60 }
+                ]
+            }
+        };
+
+        function getBloggerHighSchoolResult() {
+            const seatInput = document.getElementById("hsSeatNumber").value.trim();
+            const container = document.getElementById("hsResultContainer");
+
+            if (seatInput === "") {
+                container.style.display = "block";
+                container.innerHTML = `<div class="hs-alert-error">برجاء إدخال رقم الجلوس بشكل صحيح.</div>`;
+                return;
+            }
+
+            const student = bloggerHighSchoolDB[seatInput];
+
+            if (student) {
+                let percentage = ((student.totalScore / student.maxScore) * 100).toFixed(2);
+                
+                let subjectsRows = "";
+                student.subjects.forEach(sub => {
+                    subjectsRows += `
+                        <tr>
+                            <td>${sub.name}</td>
+                            <td>${sub.score}</td>
+                            <td>${sub.max}</td>
+                        </tr>
+                    `;
+                });
+
+                container.style.display = "block";
+                container.innerHTML = `
+                    <div class="hs-result-box">
+                        <div class="hs-student-info">
+                            <p><strong>اسم الطالب:</strong> ${student.name}</p>
+                            <p><strong>الشعبة:</strong> ${student.stream}</p>
+                            <p><strong>حالة النتيجة:</strong> <span style="color: #27ae60; font-weight: bold;">${student.status}</span></p>
+                        </div>
+                        
+                        <table class="hs-grades-table">
+                            <thead>
+                               <tr>
+                                   <th>المادة</th>
+                                   <th>الدرجة</th>
+                                   <th>النهائية</th>
+                               </tr>
+                            </thead>
+                            <tbody>
+                                ${subjectsRows}
+                            </tbody>
+                        </table>
+
+                        <div class="hs-total-section">
+                            المجموع: ${student.totalScore} من ${student.maxScore} (${percentage}%)
+                        </div>
+                    </div>
+                `;
+            } else {
+                container.style.display = "block";
+                container.innerHTML = `<div class="hs-alert-error">عذراً، رقم الجلوس غير صحيح أو لم يتم اعتماده بعد.</div>`;
+            }
+        }
+    </script>
+</div>
